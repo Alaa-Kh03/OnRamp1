@@ -1,0 +1,13 @@
+name: Workflow A - Manual Trigger  
+on:  
+  workflow_dispatch:
+    inputs:
+        name: 
+          description: 'Your name'
+          required: true 
+jobs:
+  Manual-Trigger: 
+    runs-on: ubuntu-latest
+    steps: 
+      - run: echo "Hello, ${{ github.actor }}!"  #or ${{ github.event.inputs.name }} if we want to display the name enterd by the user
+
